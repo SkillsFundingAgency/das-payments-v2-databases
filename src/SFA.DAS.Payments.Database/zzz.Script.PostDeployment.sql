@@ -306,3 +306,21 @@ WHEN NOT MATCHED BY TARGET THEN
 WHEN NOT MATCHED BY SOURCE THEN 
  DELETE;
  GO
+
+MERGE INTO [Payments2].[EmploymentValidationStatus] AS Target
+USING (VALUES
+    (1, N'NotChecked'),
+    (2, N'Pending'),
+    (3, N'Employed'),
+    (4, N'NotEmployed'),
+    (5, N'Failed')
+) AS Source ([Id],[Description])
+ON (Target.[Id] = Source.[Id])
+WHEN MATCHED AND
+  (NULLIF(Source.[Description], Target.[Description]) IS NOT NULL) THEN
+ UPDATE SET [Description] = Source.[Description]
+WHEN NOT MATCHED BY TARGET THEN
+ INSERT([Id],[Description]) VALUES(Source.[Id],Source.[Description])
+WHEN NOT MATCHED BY SOURCE THEN
+ DELETE;
+GO
