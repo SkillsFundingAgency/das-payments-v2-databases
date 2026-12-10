@@ -178,7 +178,8 @@ INCLUDE
 	[EarningsCompletionAmount],
 	[EarningsInstalmentAmount],
 	[EarningsNumberOfInstalments],
-	[ContractType]
+	[ContractType],
+	[FundingPlatformType]
 )
 WITH (ONLINE = ON)
 GO
