@@ -39,12 +39,13 @@
 GO
 
 CREATE NONCLUSTERED INDEX [IX_FundingSourceLevyTransaction__PeriodEnd] ON [Payments2].[FundingSourceLevyTransaction] 
-([FundingAccountId] ASC,[AcademicYear] ASC,[CollectionPeriod] ASC)
+ ([FundingAccountId] ASC,[AcademicYear] ASC,[CollectionPeriod] ASC)
 WITH (ONLINE = ON)
 GO
 
 CREATE NONCLUSTERED INDEX [IX_FundingSourceLevyTransaction__SubmissionCleanup]
 ON [Payments2].[FundingSourceLevyTransaction] ([Ukprn],[CollectionPeriod],[AcademicYear],[JobId],[IlrSubmissionDateTime])
+INCLUDE ([FundingPlatformType])
 GO
 
 CREATE UNIQUE INDEX [UX_FundingSourceLevyTransaction_LogicalDuplicates] ON [Payments2].[FundingSourceLevyTransaction]

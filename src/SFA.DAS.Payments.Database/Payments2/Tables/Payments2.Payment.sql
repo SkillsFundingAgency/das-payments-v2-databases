@@ -182,3 +182,19 @@ INCLUDE
 )
 WITH (ONLINE = ON)
 GO
+
+CREATE NONCLUSTERED INDEX [IX_Payment__SubmissionCleanup]
+ON [Payments2].[Payment]
+(
+    [Ukprn],
+    [CollectionPeriod],
+    [AcademicYear],
+    [JobId],
+    [IlrSubmissionDateTime]
+)
+INCLUDE
+(
+    [FundingPlatformType]
+)
+WITH (ONLINE = ON)
+GO
