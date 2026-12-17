@@ -1,7 +1,7 @@
 jobs:
 - job: CodeBuild
   pool:
-    name: SLD Build pool - CI
+    name: SLD BUILD Pool - CI
   variables:
   - group: BUILD Management Resources
   - name: SolutionBaseName
